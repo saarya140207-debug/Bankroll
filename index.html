@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08080A">
+<meta name="theme-color" content="#FFFFFF">
 <title>Globe Tycoon</title>
 <meta name="description" content="A free Monopoly-style board game of world cities for 2 to 5 friends on their phones. Create a game, share the link, play. No sign-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -312,6 +312,66 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywh
 .ar .btn.big{flex-direction:column;gap:3px}
 .t.k-tr.own.sL .ic,.t.k-tr.own.sR .ic{display:none}
 .t.k-tr.own.sL .body,.t.k-tr.own.sR .body{row-gap:2px}
+
+/* ===== light table, board in the middle, players in the corners ===== */
+:root{--bg:#fff;--card:#fff;--ink:#16181D;--mut:#6A717D;--line:#E1E4EA;--accent:#D7263D;--board:#F4F6F9}
+.btn{box-shadow:0 1px 2px rgba(20,24,34,.08)}.btn:active{filter:brightness(.94)}
+.big.blue{box-shadow:0 6px 16px rgba(215,38,61,.28)}
+.seat.empty{color:var(--mut)}.av{color:#4B5260;background:#fff}.av[aria-pressed=true]{color:#fff}
+.top{padding-bottom:0}.gap{width:40px;flex:none}.goal{font-size:16px}.goal b{color:#1A8F57}
+#main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tl tc tr" "st st st" "bl ac br";padding:0 8px max(8px,env(safe-area-inset-bottom))}
+#sTL{grid-area:tl}#sTC{grid-area:tc}#sTR{grid-area:tr}#sBL{grid-area:bl}#sBR{grid-area:br}#act{grid-area:ac}#stage{grid-area:st;padding:2px 0;margin:0 -8px}
+.slot{min-height:104px;display:flex}
+.pc{flex:1;min-width:0;background:none;border:0;border-radius:14px;padding:6px 8px 12px;align-items:flex-start;justify-content:center;text-align:left}
+#sTR .pc,#sBR .pc{align-items:flex-end;text-align:right}#sTC .pc{align-items:center;text-align:center}
+.pc.cur{background:color-mix(in srgb,var(--pc) 10%,#fff);box-shadow:inset 0 0 0 2px var(--pc)}
+.pc .ava{width:30px;height:30px}.pc .pn{font-size:13px;font-weight:600;color:var(--ink);margin-top:1px}.pc.me .pn{font-weight:700}
+.pc .cash{font-size:19px;line-height:1.15}.pc .nw{font-size:12px;font-weight:600;color:#1A8F57;line-height:1.25;white-space:nowrap}.pc .cn{font-size:11px;color:var(--mut);line-height:1.25}
+.pc .on{top:12px;left:44px;width:8px;height:8px;background:#2BB56F}.pc .on.no{background:#C3C7CF}
+#sTR .pc .on,#sBR .pc .on{left:auto;right:44px}#sTC .pc .on{left:calc(50% + 20px)}
+.pc .bd{top:7px;right:8px;flex-direction:row}#sTR .pc .bd,#sBR .pc .bd{right:auto;left:8px}
+.pc .bd span{background:#E9ECF1;font-size:10px;padding:1px 5px}.pc .bd .j{background:var(--red)}.pc .bd .tp{background:var(--green)}
+.tb{height:4px;bottom:4px;background:#E1E4EA}.tb i{background:var(--pc)}
+.fl{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:5;left:50%;top:30px}
+#act{padding:6px 6px 0;justify-content:center;min-height:118px;gap:6px}
+#act .ar:not(.sec){flex-direction:column}#act .btn{padding:0 6px}#act .btn.big{min-height:46px;flex:none}#act .btn.big.blue{min-height:56px;font-size:21px;letter-spacing:2px}
+#act .sec .btn{min-height:36px;font-size:12.5px}#act .wait{font-size:12px;padding:6px}
+/* board */
+.ring{gap:2px;background:#fff;border:calc(var(--b)*.008) solid #fff;border-radius:calc(var(--b)*.022);box-shadow:0 0 0 1px #DDE1E8,0 calc(var(--b)*.014) 0 #C9CFDA,0 calc(var(--b)*.05) calc(var(--b)*.07) rgba(30,38,56,.22);overflow:visible}
+.t{border-radius:calc(var(--b)*.007)}
+.t.k-city{background:var(--g)}.t.k-city .band{background:rgba(255,255,255,.3)}
+.t.k-city .nm,.t.k-city .tp{text-shadow:0 1px 1px rgba(0,0,0,.28)}
+.t:not(.k-city),.t.k-tr,.t.k-jail,.t.k-trade,.t.k-start{background:var(--board)}
+.t:not(.k-city) .nm,.t.k-jail .nm,.t.k-trade .nm,.t.k-start .nm{color:#2A3140}
+.t:not(.k-city) .tp{color:#4B5260}.t.own .tp{color:#fff!important}
+.t:not(.k-city) .ic svg{stroke:#2A3140}.k-jail .ic svg{stroke:#D7263D!important}.k-trade .ic svg{stroke:#1A8F57!important}.k-start .ic path{fill:#1A8F57}
+.t.mine{box-shadow:0 0 0 2px #FFC62B,0 0 0 3.5px #16181D}
+.ring.spot .t{filter:grayscale(.7) opacity(.28)}.ring.spot .t.lit{filter:none;box-shadow:0 0 0 2.5px #16181D}
+.ctr{background:radial-gradient(circle at 50% 42%,#fff,#ECEFF4);border-radius:calc(var(--b)*.02);margin:calc(var(--b)*.012)}
+.cst{color:#16181D}.cmsg{color:#4B5260}
+.fjf{color:#16181D;text-shadow:none}
+.die .f{background:linear-gradient(145deg,#F0384F,#B9142B);border-color:#A01125}.die .f i{background:#fff}
+#dice{filter:drop-shadow(0 calc(var(--b)*.02) calc(var(--b)*.018) rgba(20,24,34,.32))}#impact{border-color:#D7263D}
+.hotel.lv3{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+/* cards */
+.modal,.bk{background:rgba(22,26,36,.45)}
+.prop{background:#fff;border-color:#fff;box-shadow:0 24px 60px rgba(10,14,24,.4)}.ph{color:#fff;background:var(--g);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.ps div+div{border-color:var(--line)}.pu div{background:#F4F6F9;border-color:var(--line)}
+.pset .this{color:var(--ink)}.pset .has.this{color:#fff}.pset span{border-color:#B9BFCB}
+.sheet,.mc{background:#fff}.sum div,.mi,.pick,.who button,.tl div,.rk,.tcol>div,.mrow{background:#F4F6F9}.mi{border-left-color:var(--g,#888)}
+.pick[aria-pressed=true]{background:#16181D;color:#fff}
+.slam{background:#fff;border-width:3px;border-color:#16181D;box-shadow:0 20px 60px rgba(10,14,24,.4)}.slam.pay{border-color:var(--red);box-shadow:0 20px 60px rgba(10,14,24,.4)}.slam.pay b{color:var(--red)}.slam.get{border-color:var(--green)}.slam.get b{color:var(--green)}
+.warn,.vf.bad{background:#FBEAEC;color:#8A1222}.vf{background:#E6F5EC;color:#14532D}
+.deed{color:#fff;background:var(--g);box-shadow:0 0 0 4px #fff,0 16px 40px rgba(10,14,24,.45)}
+.sc .fr .by{color:#6A717D}
+@media (orientation:landscape) and (min-width:640px){
+  #main{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,calc(100dvh - 60px)) minmax(150px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tl st tr" "tc st ac" "bl st br"}
+  #stage{margin:0}#act{justify-content:center;max-width:260px;width:100%;justify-self:center}#sTC{align-self:center}
+}
+@media (max-height:480px){.slot{min-height:84px}#act{min-height:0;gap:4px}#act .btn.big,#act .btn.big.blue{min-height:42px}.pc .ava{width:24px;height:24px}}
+.t.k-city.own .band{background:var(--oc)}
+.k-card .ic svg{stroke:none!important}
+.pc{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -353,12 +413,10 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywh
     </div>
     <div class="box">
       <div><div class="lbl">Net worth needed to win</div><div class="chips" id="cTarget"></div></div>
-      <div><div class="lbl">Turn timer</div><div class="chips" id="cTimer"></div></div>
       <p class="note" id="lNote"></p>
     </div>
     <button class="btn big green" id="bStart">Start game</button>
     <div class="row"><button class="btn ghost" id="bRules1">How to play</button><button class="btn ghost" id="bLLeave">Leave</button></div>
-    <p class="fine">Dice lock <code id="lCommit">…</code> · the random seed is fixed before the game starts and revealed at the end so anyone can check it.</p>
   </div>
 </section>
 
@@ -366,27 +424,23 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywh
   <div class="top">
     <button class="ib" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg><i class="cdot" id="cdot"></i></button>
     <div class="goal" id="goal"></div>
-    <button class="ib" id="bFair" aria-label="Fair dice"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="15.5" r="1.6" fill="#fff"/></svg></button>
+    <span class="gap"></span>
   </div>
   <div id="main">
+    <div class="slot" id="sTL"></div><div class="slot" id="sTC"></div><div class="slot" id="sTR"></div>
     <div id="stage">
       <div id="board">
                 <div class="ring" id="ring">
           <div class="ctr">
             <div class="cst" id="cst"></div>
             <div class="fjf">FJF for life</div>
-            <div class="count" id="count"></div>
             <div class="cmsg" id="cmsg"></div>
           </div>
         </div>
         <div class="l3" id="l3"><div id="dice"><i id="impact"></i><div class="die" id="d1"></div></div></div>
       </div>
     </div>
-    <div class="side">
-      <div class="pls" id="pls"></div>
-      <div class="act" id="act"></div>
-      
-    </div>
+    <div class="slot" id="sBL"></div><div class="act" id="act"></div><div class="slot" id="sBR"></div>
   </div>
 </section>
 
@@ -422,7 +476,7 @@ const DEBUG=LOCAL&&QS.has('debug');
 
 /* ================= game data ================= */
 const N=32,START_CASH=1000,STEP_CASH=50,LAP=200,JAILFINE=150,JAILMAX=3,BONUS=100,LIMIT=-750,JAIL=16,IDLE=4,TRS=[3,12,19,27],HUBR=[0,35,70,120,180],CORN=[0,8,16,24],MAXLV=3,BIG=150;
-const TARGETS=[3000,4000,5000,6000],TIMERS=[30,45,60,0];
+const TARGETS=[3000,4000,5000,6000],TIMER=30;
 const COLORS=['#E53935','#1E88E5','#43A047','#F9A825','#8E24AA'];
 const PIECES=[
  ['Pawn','<circle cx="12" cy="6" r="4"/><path d="M9.5 10h5c0 4 1.5 6 4 8v3h-13v-3c2.5-2 4-4 4-8z"/>'],
@@ -700,7 +754,7 @@ async function handle(pid,a){
     if(t==='join'){const nm=clean(a.nm)||'Player',av=Math.abs(a.av|0)%AVS.length;if(p){p.nm=nm;p.av=av;return true}if(G.ps.length>=5)return false;const used=new Set(G.ps.map(x=>x.c));let c=0;while(used.has(c))c++;G.ps.push({id:pid,nm,av,c});say(`${nm} joined`);return true}
     if(t==='leave'&&p&&!isHost){G.ps=G.ps.filter(x=>x!==p);say(`${p.nm} left`);return true}
     if(t==='kick'&&isHost){const q=pl(a.who);if(q&&q.id!==App.pid){G.ps=G.ps.filter(x=>x!==q);say(`${q.nm} was removed`);return true}return false}
-    if(t==='set'&&isHost){if(TARGETS.includes(a.target))G.set.target=a.target;if(TIMERS.includes(a.timer))G.set.timer=a.timer;return true}
+    if(t==='set'&&isHost){if(TARGETS.includes(a.target))G.set.target=a.target;return true}
     if(t==='start'&&isHost&&G.ps.length>=2){await startGame();return true}
     return false;
   }
@@ -837,7 +891,7 @@ async function createRoom(){
   const ok=await Net.start();if(!ok){connUI('Could not reach the game relay. Check your internet connection and try again.',true);return}
   subRoom();
   const seed=hex(rb(32));
-  G={room:code,v:1,host:App.pid,phase:'lobby',set:{target:3000,timer:45},ps:[{id:App.pid,nm,av:App.av,c:0}],fair:{c:await sha256hex(seed),e:1,n:0},seq:0,log:[],lid:0,ack:{}};
+  G={room:code,v:1,host:App.pid,phase:'lobby',set:{target:3000,timer:TIMER},ps:[{id:App.pid,nm,av:App.av,c:0}],fair:{c:await sha256hex(seed),e:1,n:0},seq:0,log:[],lid:0,ack:{}};
   await E.setSeed(seed,[]);E.on=true;E.pub();
 }
 function subRoom(){Net.sub(T('s'));Net.sub(T('a'))}
@@ -879,11 +933,9 @@ function renderLobby(S){
   $('#lPiece').style.display=mine?'':'none';if(mine)avPicker($('#pAvs'),()=>send({t:'join',nm:mine.nm,av:App.av}));
   $('#lJoin').style.display=!mine&&S.ps.length<5?'flex':'none';
   if(!mine&&!$('#lNm').value)$('#lNm').value=App.name;
-  const ct=$('#cTarget');ct.replaceChildren();TARGETS.forEach(v=>{const b=h('button','chip','£'+(v/1000)+'k');b.setAttribute('aria-pressed',String(S.set.target===v));b.disabled=!host;b.onclick=()=>send({t:'set',target:v,timer:S.set.timer});ct.append(b)});
-  const cm=$('#cTimer');cm.replaceChildren();TIMERS.forEach(v=>{const b=h('button','chip',v?v+'s':'Off');b.setAttribute('aria-pressed',String(S.set.timer===v));b.disabled=!host;b.onclick=()=>send({t:'set',target:S.set.target,timer:v});cm.append(b)});
+  const ct=$('#cTarget');ct.replaceChildren();TARGETS.forEach(v=>{const b=h('button','chip','£'+(v/1000)+'k');b.setAttribute('aria-pressed',String(S.set.target===v));b.disabled=!host;b.onclick=()=>send({t:'set',target:v});ct.append(b)});
   $('#lNote').textContent=host?'You are the host. Keep this screen open: your phone runs the game.':`Waiting for ${nmOf(S,S.host)} to start the game.`;
   const bs=$('#bStart');bs.style.display=host?'':'none';bs.disabled=S.ps.length<2;bs.textContent=S.ps.length<2?'Need at least 2 players':`Start game · ${S.ps.length} players`;
-  $('#lCommit').textContent=S.fair?S.fair.c.slice(0,16):'…';
   if(!mine&&S.ps.length>=5)$('#lNote').textContent='This game is full (5 players).';
 }
 
@@ -990,23 +1042,24 @@ function renderCenter(S){
 let spT;function spotlight(id){const S=App.S;if(!S||!S.own)return;const r=$('#ring');clearTimeout(spT);for(const t of r.querySelectorAll('.t'))t.classList.toggle('lit',S.own[+t.dataset.i]===id);r.classList.add('spot');$('#l3').classList.add('spot');
   const n=S.own.filter(o=>o===id).length;banner(`${id===App.pid?'You own':nmOf(S,id)+' owns'} ${n} propert${n===1?'y':'ies'}`);spT=setTimeout(()=>{r.classList.remove('spot');$('#l3').classList.remove('spot')},2400)}
 function renderPlayers(S){
-  const box=$('#pls');box.replaceChildren();const now=Date.now();
+  for(const e of document.querySelectorAll('.slot'))e.replaceChildren();
+  /* you sit bottom right; everyone else goes round the table in turn order */
+  const n=S.ps.length,at={1:['BR'],2:['BR','TL'],3:['BR','TL','TR'],4:['BR','BL','TL','TR'],5:['BR','BL','TL','TC','TR']}[n],my=Math.max(0,S.ps.findIndex(p=>p.id===App.pid));
   S.ps.forEach((p,i)=>{const c=h('div','pc');c.dataset.p=p.id;c.style.setProperty('--pc',COLORS[p.c]);
     if(S.phase==='play'&&i===S.turn)c.classList.add('cur');if(p.out)c.classList.add('out');if(p.id===App.pid)c.classList.add('me');
     c.append(h('i','on'+(p.on?'':' no')),pieceEl('div','ava',p.av,COLORS[p.c]),h('div','pn',p.id===App.pid?'You':p.nm));
     const cash=h('div','cash'+(p.cash<0?' neg':''),p.out?'Bankrupt':fm(p.cash));c.append(cash);
-    if(!p.out){const w=worth(S,p),f=Math.max(0,Math.min(1,w/S.set.target));c.append(h('div','nw',fm(w)));const race=h('div','race'+(f>=.8?' hot':''));const bar=h('i');bar.style.width=(f*100)+'%';race.append(bar);c.append(race)}
+    if(!p.out){const w=worth(S,p);const k=S.own?S.own.filter(o=>o===p.id).length:0;c.append(h('div','nw',fm(w)+' net worth'),h('div','cn',k+(k===1?' property':' properties')));}
     const bd=h('div','bd');if(p.jail)bd.append(h('span','j','Jail'));if(p.tp)bd.append(h('span','tp','Pass'+(p.tp>1?'×'+p.tp:'')));if(p.jf)bd.append(h('span',null,'Free'+(p.jf>1?'×'+p.jf:'')));c.append(bd);
     if(S.phase==='play'&&i===S.turn&&S.dk==='turn'&&S.dt){const tb=h('div','tb');tb.dataset.t='1';tb.append(h('i'));c.append(tb)}
     const prev=App.cash[p.id];if(prev!=null&&prev!==p.cash&&!p.out){const d=p.cash-prev;const f=h('div','fl',(d>0?'+':'−')+'£'+Math.abs(d).toLocaleString('en-GB'));f.style.color=d>0?'#157F4F':'#B3261E';c.append(f);}
     App.cash[p.id]=p.cash;
     c.onclick=()=>spotlight(p.id);
-    box.append(c)});
+    $('#s'+at[(i-my+n)%n]).append(c)});
   renderTimersOnly();
 }
 function timeLeft(S){return Math.max(0,(S.dl||0)-(Date.now()-App.recvAt))}
 function renderTimersOnly(){const S=App.S;if(!S)return;const left=timeLeft(S);const f=S.dt?left/S.dt:0;
-  const cd=$('#count'),m=me(S),mt=S.phase==='play'&&S.dk==='turn'&&S.dt&&m&&S.ps[S.turn]&&S.ps[S.turn].id===m.id&&left>0&&left<=10000;cd.textContent=mt?Math.ceil(left/1000):'';$('#game').classList.toggle('danger',!!mt);
   for(const tb of document.querySelectorAll('.tb')){tb.firstChild.style.width=(f*100).toFixed(1)+'%';tb.classList.toggle('low',left<8000)}
   const tt=document.querySelectorAll('[data-left]');for(const e of tt)e.textContent=Math.ceil(left/1000)+'s';}
 setInterval(()=>{if(App.scr==='game')renderTimersOnly();checkHost()},250);
@@ -1020,9 +1073,8 @@ function renderActions(S){
   const sec=h('div','ar sec');
   const bCity=h('button','btn','My cities');bCity.onclick=()=>openManage();
   const canTrade=mine&&!S.trade&&!S.debt&&(S.st==='roll'||S.st==='trade')&&((S.topp&&S.topp.p===m.id)||m.tp>0)&&(S.tries||0)<3;
-  const bTr=h('button','btn'+(canTrade?' hl':''),canTrade?(S.topp&&S.topp.p===m.id?'Trade now':'Use trade pass'):'Trade');bTr.disabled=!canTrade;bTr.onclick=()=>openTrade();
-  const bLog=h('button','btn','Log');bLog.onclick=openLog;
-  sec.append(bCity);if(canTrade)sec.append(bTr);sec.append(bLog);
+  const bTr=h('button','btn'+(canTrade?' hl':''),canTrade?(S.topp&&S.topp.p===m.id?'Trade now':'Trade pass'):'Trade');bTr.disabled=!canTrade;bTr.onclick=()=>openTrade();
+  sec.append(bCity);if(canTrade&&S.st==='roll')sec.append(bTr);
   if(S.debt===m.id){box.append(primary('Raise money','red',()=>openManage(),false),sec);return}
   if(S.trade&&S.trade.from===m.id){const w=h('div','wait');w.append('Waiting for ',h('b',null,nmOf(S,S.trade.to)),' to answer… ',h('span',null,''));const x=h('button','btn ghost','Cancel');x.style.minHeight='40px';x.onclick=()=>send({t:'cancel'});w.append(x);box.append(w,sec);return}
   if(S.trade&&S.trade.to===m.id){box.append(primary('Answer trade offer','green',()=>openIncoming(S,true)),sec);return}
@@ -1033,11 +1085,7 @@ function renderActions(S){
     else if(S.st==='trade'){const r=h('div','ar');r.append(primary('Propose trade','green',()=>openTrade(),locked||(S.tries||0)>=3),primary('No trade','ghost',()=>send({t:'tskip'}),locked));box.append(r)}
     box.append(sec);return;
   }
-  const w=h('div','wait');
-  if(S.debt)w.append(h('b',null,nmOf(S,S.debt)),' is raising money…');
-  else if(S.trade)w.append(h('b',null,nmOf(S,S.trade.from)),' offered ',h('b',null,nmOf(S,S.trade.to)),' a trade…');
-  else if(c){const verb={roll:'is rolling',jail:'is in Jail, deciding',buy:'is deciding whether to buy',trade:'is on the Trade tile',act:'is finishing'}[S.st]||'is playing';w.append(h('b',null,c.nm),' '+verb+'…')}
-  box.append(w,sec);
+  box.append(sec);
 }
 function doRoll(){const d=$('#dice');d.classList.add('charge');setTimeout(()=>d.classList.remove('charge'),4000);send({t:'roll',n:hex(rb(8))})}
 
@@ -1161,7 +1209,6 @@ async function showHit(x){
   const S=App.S,el=$('#slam'),mine=x.from===App.pid,big=x.r>=BIG;
   el.className='slam'+(mine?' pay':x.to===App.pid?' get':'');el.replaceChildren(h('small',null,x.n),h('b',null,fm(x.r)),h('span',null,`${mine?'You':nmOf(S,x.from)} → ${x.to===App.pid?'You':nmOf(S,x.to)}`));
   void el.offsetWidth;el.classList.add('on');
-  if(big){const g=$('#game');g.classList.remove('quake');void g.offsetWidth;g.classList.add('quake');if(mine)try{navigator.vibrate&&navigator.vibrate([120,60,200])}catch(e){}}
   await sleep(big?1600:1000);el.classList.remove('on');
 }
 async function showFx(f){
@@ -1183,18 +1230,14 @@ function openRules(){Sheet.open('rules','How to play',box=>{const r=h('div','rul
  ['Jail','Land on the Jail corner and you are in Jail. Pay £150 to leave, use a free card, or stay for 3 rounds and leave free.'],
  ['Trading','You can propose a trade when you land on the Trade corner, or before rolling if you hold a Free Trade Pass. A random player gets a pass every 4 rounds. Every accepted trade pays both players £100. A trade must move at least one city or hub.'],
  ['Going broke','You can go below zero. Below −£750 you must sell hotels or cities to get back above it, or you are bankrupt and your cities return to the bank.'],
- ['Timer','If the turn timer runs out, the game rolls or skips the choice for you. Miss more than 4 turns in a row and you are removed.'],
+ ['Timer','Each turn has 30 seconds. If it runs out, the game rolls or skips the choice for you. Miss more than 4 turns in a row and you are removed.'],
  ['Fair dice','Every roll and card comes from a secret seed that is locked (hashed) before the game starts and mixed with a random code from the roller’s own phone. At the end the seed is revealed and every phone checks every roll. The game gives nobody a button or setting to pick numbers, and the final check proves no roll was changed after the fact.']
 ].forEach(([a,b])=>{const p=h('p');p.append(h('b',null,a+'. '),b);r.append(p)});box.append(r)})}
-function openFair(){const S=App.S;Sheet.open('fair','Fair dice',box=>{
-  box.append(h('p','note','The host’s phone creates a secret random seed before the game and publishes only its fingerprint (SHA-256). Each roll mixes that seed with a fresh random code from the phone of the player who tapped Roll, so nobody can know a roll before it is made.'));
-  const c=h('p','note');c.append('Lock for this game: ',h('code',null,S&&S.fair?S.fair.c:'…'));box.append(c);
-  box.append(h('p','note',S&&S.phase==='over'?'The game is over and the seed was revealed. See the check on the results screen.':'When the game ends, the seed is revealed and every phone re-computes every roll and card to prove nothing was changed.'))})}
 function openMenu(){const S=App.S;Sheet.open('menu','Menu',box=>{
   const row=(t,v,fn)=>{const b=h('button','mrow');b.append(h('span',null,t));if(v)b.append(h('em',null,v));b.onclick=fn;box.append(b)};
   row('Die sound',App.snd?'On':'Off',()=>{App.snd=!App.snd;store.set('gt_snd',App.snd);openMenu()});
   row('Invite link',App.room,()=>copyText(inviteUrl(),'Invite link copied'));
-  row('How to play','',openRules);row('Fair dice','',openFair);
+  row('How to play','',openRules);row('Game log','',openLog);
   row('Leave this game','',()=>confirmBox(S&&me(S)&&S.phase==='play'&&!me(S).out?'Leave the game? You will be marked bankrupt.':'Leave this game?',()=>{if(S&&me(S)&&S.phase==='play'&&!me(S).out)send({t:'quit'});setTimeout(leaveRoom,300)}));
 })}
 
@@ -1238,7 +1281,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ----- boot ----- */
 function parseHash(){const c=location.hash.replace('#','').toUpperCase();return/^[A-Z0-9]{4,8}$/.test(c)?c:null}
 initHome();initLobby();buildBoard();
-$('#bMenu').onclick=openMenu;$('#bFair').onclick=openFair;
+$('#bMenu').onclick=openMenu;
 $('#bConnHome').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);App.room=null;show('home')};
 $('#bConnRetry').onclick=()=>{const c=App.room;if(!c){show('home');return}Net.retry().then(()=>openRoom(c))};
 window.addEventListener('hashchange',()=>{const c=parseHash();if(c&&c!==App.room)location.reload()});
